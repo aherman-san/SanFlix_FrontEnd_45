@@ -1,0 +1,50 @@
+﻿@page "/movielist"
+@inject HttpClient Http
+
+<h2>Lista filmów</h2>
+<p>Polecane filmy</p>
+
+@if (movies == null)
+{
+    <p><em>Pobieranie listy filmów ...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tytuł</th>
+                <th>Kategoria</th>
+                <th>Ocena</th>
+                <th>#</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in movies)
+            {
+                <tr>
+                    <td>@movie.Title</td>
+                    <td>@movie.CategoryName</td>
+                    <td>@movie.Rating.ToString("#.00")</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm" @onclick="() => GoToMovie(movie.Id)">Obejrzyj</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private SimpleMovie[]? movies;
+
+    protected override async Task OnInitializedAsync()
+    {
+       
+    }
+
+    protected void GoToMovie(int id)
+    {
+
+    }
+}
